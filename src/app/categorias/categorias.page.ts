@@ -4,6 +4,9 @@ import { IonicModule } from '@ionic/angular';
 import { PlaceHolderService } from '../services/place-holder.service';
 import { RouterModule } from '@angular/router';
 
+import { addIcons } from 'ionicons';
+import { tvOutline, diamondOutline, shirtOutline, womanOutline } from 'ionicons/icons';
+
 @Component({
   selector: 'app-categorias',
   templateUrl: './categorias.page.html',
@@ -14,7 +17,14 @@ import { RouterModule } from '@angular/router';
 export class CategoriasPage implements OnInit {
   categorias: any[] = [];
 
-  constructor(private apiService: PlaceHolderService) { }
+  constructor(private apiService: PlaceHolderService) { 
+    addIcons({
+      'tv-outline': tvOutline,
+      'diamond-outline': diamondOutline,
+      'shirt-outline': shirtOutline,
+      'woman-outline': womanOutline
+    });
+  }
 
   ngOnInit() {
     this.apiService.getCategorias().subscribe({
