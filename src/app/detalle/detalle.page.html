@@ -11,14 +11,14 @@
   <div class="product-container">
     
     <div class="image-box">
-      <img [src]="producto.images[0]" [alt]="producto.title" />
+      <img [src]="producto.image" [alt]="producto.title" />
     </div>
 
     <div class="content-box ion-text-center ion-padding">
       <p style="font-size: 0.8rem; color: #999; margin-bottom: 5px;">ID: {{ producto.id }}</p>
 
       <ion-chip class="category-chip">
-        <ion-label>{{ producto.category.name }}</ion-label>
+        <ion-label>{{ producto.category }}</ion-label>
       </ion-chip>
 
       <h1 class="product-title">{{ producto.title }}</h1>

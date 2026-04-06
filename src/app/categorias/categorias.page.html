@@ -14,11 +14,18 @@
   <ion-grid>
     <ion-row>
       <ion-col size="12" size-md="6" *ngFor="let cat of categorias">
-        <ion-card [routerLink]="['/productos', cat.id]" button style="border-radius: 20px; overflow: hidden;">
-          <img [src]="cat.image" [alt]="cat.name" style="height: 160px; width: 100%; object-fit: cover;" />
+        <ion-card [routerLink]="['/productos', cat]" button style="border-radius: 20px;">
+          
+          <div style="height: 120px; display: flex; align-items: center; justify-content: center; background: #f4f4f4; font-size: 4rem;">
+            <ion-icon *ngIf="cat === 'electronics'" name="tv-outline" color="primary"></ion-icon>
+            <ion-icon *ngIf="cat === 'jewelery'" name="diamond-outline" color="primary"></ion-icon>
+            <ion-icon *ngIf="cat === 'men\'s clothing'" name="shirt-outline" color="primary"></ion-icon>
+            <ion-icon *ngIf="cat === 'women\'s clothing'" name="woman-outline" color="primary"></ion-icon>
+          </div>
+
           <ion-card-header>
             <ion-card-title class="ion-text-capitalize ion-text-center" style="font-weight: 700;">
-              {{ cat.name }}
+              {{ cat }}
             </ion-card-title>
           </ion-card-header>
         </ion-card>
