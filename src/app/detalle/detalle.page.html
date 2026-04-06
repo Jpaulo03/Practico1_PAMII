@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/categorias"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del Producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="producto">
+  <div class="product-container">
+    
+    <div class="image-box">
+      <img [src]="producto.images[0]" [alt]="producto.title" />
+    </div>
+
+    <div class="content-box ion-text-center ion-padding">
+      <p style="font-size: 0.8rem; color: #999; margin-bottom: 5px;">ID: {{ producto.id }}</p>
+
+      <ion-chip class="category-chip">
+        <ion-label>{{ producto.category.name }}</ion-label>
+      </ion-chip>
+
+      <h1 class="product-title">{{ producto.title }}</h1>
+
+      <div class="rating-container" *ngIf="producto.rating">
+        <span class="star-icon">★</span>
+        <span class="rate-val">{{ producto.rating.rate }}</span>
+        <span class="count-val">({{ producto.rating.count }} reseñas)</span>
+      </div>
+      
+      <div class="price-tag">${{ producto.price }}</div>
+
+      <div class="divider"></div>
+
+      <p class="product-description">
+        {{ producto.description }}
+      </p>
+
+      <ion-button expand="block" color="primary" class="buy-button">
+        Añadir al carrito
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-content *ngIf="!producto" class="ion-padding">
+  <ion-skeleton-text animated style="width: 100%; height: 350px;"></ion-skeleton-text>
+  <ion-skeleton-text animated style="width: 40%; margin-top: 20px;"></ion-skeleton-text>
+  <ion-skeleton-text animated style="width: 100%; height: 30px; margin-top: 10px;"></ion-skeleton-text>
+  <ion-skeleton-text animated style="width: 100%; height: 100px; margin-top: 15px;"></ion-skeleton-text>
+</ion-content>

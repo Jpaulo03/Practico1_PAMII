@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/categorias"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" size-md="4" size-lg="3" *ngFor="let prod of productos">
+        <ion-card [routerLink]="['/detalle', prod.id]" button class="custom-product-card">
+          
+          <div class="img-container">
+            <img [src]="prod.images[0]" [alt]="prod.title" />
+          </div>
+
+          <ion-card-header class="ion-text-center">
+            <p style="font-size: 0.7rem; color: #999; margin: 0; font-family: monospace;">ID: #{{ prod.id }}</p>
+            
+            <ion-card-subtitle class="category-text">{{ prod.category.name }}</ion-card-subtitle>
+            <ion-card-title class="title-text">{{ prod.title }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content class="ion-text-center">
+            <div class="price-badge">${{ prod.price }}</div>
+          </ion-card-content>
+          
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

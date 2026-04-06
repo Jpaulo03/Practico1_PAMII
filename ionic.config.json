@@ -1,0 +1,7 @@
+{
+  "name": "Practico1Moviles2",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,17 @@
+ion-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.50);
+  border: 1px solid #e0e0e0; 
+  margin-top: 15px;
+  overflow: hidden;
+
+  img {
+    height: 160px;
+    object-fit: cover;
+  }
+}
+
+ion-card[color="tertiary"] {
+  border-radius: 50px;
+  margin-bottom: 25px;
+}
